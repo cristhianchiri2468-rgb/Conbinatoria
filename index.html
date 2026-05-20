@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Simulador Térmico: Ley de Newton - UMSA</title>
+</head>
+<body>
+
+    <hr>
+    <center>
+        <h1>ESTUDIO DE TRANSFERENCIA DE CALOR</h1>
+        <p><b>Proyecto:</b> Simulación de Sistemas Físicos | <b>Autor:</b> Pablo</p>
+        <p>Universidad Mayor de San Andrés (UMSA) - 2026</p>
+    </center>
+    <hr>
+
+    <h2>1. Contexto Histórico: El Legado de Newton</h2>
+    <p>
+        A principios del siglo XVIII, <b>Isaac Newton</b> postuló que la pérdida de calor de un cuerpo no es lineal, sino que depende directamente de la diferencia de temperatura con su entorno. Esta observación fue revolucionaria porque permitió entender que el enfriamiento es más agresivo al inicio y se ralentiza conforme el cuerpo se acerca al equilibrio térmico.
+    </p>
+
+    <h2>2. Fundamentos de la Ley de Enfriamiento</h2>
+    <p>
+        La rapidez con la que un objeto cambia su temperatura es proporcional al gradiente térmico. La fórmula que rige este proceso es:
+    </p>
+    <center>
+        <b>T(t) = Ts + (T0 - Ts) * e^(-kt)</b>
+    </center>
+    <ul>
+        <li><b>Ts:</b> Temperatura ambiente (ej. el interior de un refrigerador).</li>
+        <li><b>T0:</b> Temperatura inicial del objeto.</li>
+        <li><b>k:</b> Constante de enfriamiento (depende del material y el aire).</li>
+        <li><b>t:</b> Tiempo transcurrido.</li>
+    </ul>
+
+    
+
+    <h2>3. Simulador de Enfriamiento Interactivo</h2>
+    <p>Este simulador replica la lógica del script de Octave para predecir la temperatura final:</p>
+
+    <table border="1" cellpadding="15">
+        <tr>
+            <td bgcolor="#f9f9f9">
+                <b>Variables de Entrada:</b><br><br>
+                Temp. Ambiente (Ts) °F: <br>
+                <input type="number" id="ts" value="38" oninput="simular()"><br><br>
+                
+                Temp. Inicial (T0) °F: <br>
+                <input type="number" id="t0" value="120" oninput="simular()"><br><br>
+                
+                Constante (k): <br>
+                <input type="number" id="k" value="0.45" step="0.01" oninput="simular()"><br><br>
+                
+                Tiempo (t) Horas: <br>
+                <input type="number" id="tiempo" value="3" oninput="simular()">
+            </td>
+            <td align="center">
+                <b>Resultado del Análisis:</b><br><br>
+                <div style="font-size: 20px;">
+                    Temperatura Final:<br>
+                    <span style="color: blue; font-size: 30px;"><b id="resT">0</b> °F</span>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <h2>4. Lógica de Programación y Precisión</h2>
+    <p>
+        ¿Cómo funciona el código detrás de este simulador?
+    </p>
+    <ol>
+        <li><b>Cálculo del Gradiente:</b> Primero se resta la temperatura ambiente de la inicial.</li>
+        <li><b>Decaimiento Exponencial:</b> Se utiliza la función <code>Math.exp()</code> para calcular la pérdida de energía en función del tiempo y la constante <i>k</i>.</li>
+        <li><b>Redondeo Técnico:</b> Al igual que en Octave, se aplica un redondeo final para obtener un número entero que sea coherente con la realidad física de los termómetros industriales.</li>
+    </ol>
+
+    <h2>5. Conclusión</h2>
+    <p>
+        El modelo predice que la soda alcanzará el equilibrio térmico de forma <b>asintótica</b>. Esto significa que, aunque la temperatura baja rápido al principio, tardará mucho más tiempo en igualar exactamente los 38°F del ambiente, demostrando la eficiencia de la entropía en sistemas cerrados.
+    </p>
+
+    <hr>
+    <center>
+        <small>Facultad de Ciencias Puras y Naturales - Ingeniería 2026</small>
+    </center>
+
+    <script>
+        function simular() {
+            // Leer valores de los inputs
+            const Ts = parseFloat(document.getElementById('ts').value) || 0;
+            const T0 = parseFloat(document.getElementById('t0').value) || 0;
+            const k = parseFloat(document.getElementById('k').value) || 0;
+            const t = parseFloat(document.getElementById('tiempo').value) || 0;
+
+            // Aplicar la Ley de Newton: T = Ts + (T0 - Ts) * e^(-k*t)
+            const diferencia = T0 - Ts;
+            const exponente = Math.exp(-k * t);
+            const tExacta = Ts + (diferencia * exponente);
+
+            // Mostrar resultado redondeado
+            document.getElementById('resT').innerText = Math.round(tExacta);
+        }
+
+        // Iniciar cálculo al abrir
+        window.onload = simular;
+    </script>
+
+</body>
+</html>

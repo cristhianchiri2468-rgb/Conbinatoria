@@ -1,0 +1,131 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+
+% Configuración de márgenes y página
+\geometry{a4paper, margin=2.5cm}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Teoría de Probabilidad Discreta}
+\rhead{Análisis de Sistemas Complejos}
+\cfoot{\thepage}
+
+% Estilo para el código Octave
+\definecolor{backgray}{rgb}{0.96,0.96,0.96}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codeblue}{rgb}{0,0,0.8}
+
+\lstset{
+    backgroundcolor=\color{backgray},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codeblue},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    language=Matlab,
+    showstringspaces=false,
+    captionpos=b
+}
+
+\begin{document}
+
+% --- TÍTULO PRINCIPAL ---
+\begin{center}
+    {\bfseries\huge SIMULACIÓN DE SISTEMAS PROBABILÍSTICOS Y ANÁLISIS COMBINATORIO \par}
+    \vspace{0.5cm}
+    {\Large Parte I: Teoría de Cardinalidad, Espacios Muestrales y Modelado \par}
+    
+\end{center}
+
+\section{Introducción Expandida}
+El análisis combinatorio no es simplemente una técnica de conteo; es el lenguaje de las matemáticas discretas que permite estructurar el universo de posibilidades en sistemas donde el azar es el motor principal. En la computación contemporánea, la capacidad de cuantificar el espacio muestral ($\Omega$) de un fenómeno es el primer paso para el diseño de algoritmos de optimización, modelos de inteligencia artificial y protocolos de seguridad. Este informe desglosa la mecánica de un sistema de sorteo compuesto, analizando cómo la independencia estocástica genera una explosión de estados posibles.
+
+\section{Análisis de Cardinalidad y Teoría de Conjuntos}
+
+\subsection{El Concepto de Invarianza ante el Orden}
+En matemática discreta, la distinción entre permutaciones y combinaciones es fundamental. El modelo analizado se basa en las \textbf{Combinaciones sin reemplazo}. Matemáticamente, esto implica trabajar con la cardinalidad del conjunto de subconjuntos de tamaño $r$. La propiedad de ser \textbf{invariante ante el orden} significa que el sistema colapsa múltiples estados de permutación en una única unidad lógica. Por ejemplo, el subconjunto $\{a, b, c\}$ representa las 6 permutaciones posibles de esos elementos, lo que reduce el ruido computacional y permite un enfoque directo en la probabilidad de éxito del evento único.
+
+\subsection{Arquitectura Profunda del Coeficiente Binomial}
+El operador $\binom{n}{r}$, conocido como coeficiente binomial, es una función de selección que actúa sobre la entropía del sistema. Su estructura algebraica revela la jerarquía del filtrado de datos:
+
+\begin{equation}
+C(n, r) = \binom{n}{r} = \frac{n!}{r!(n-r)!}
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{Factorial de Población ($n!$):} Representa la capacidad total de ordenación del conjunto. Es el límite superior de la complejidad del sistema antes de aplicar restricciones.
+    \item \textbf{Factor de Colapso de Simetría ($r!$):} Este término es el encargado de eliminar la redundancia. Divide el total de arreglos por el número de formas en que los elementos elegidos pueden organizarse entre sí. Sin este factor, el sistema sobreestimaría las posibilidades de éxito.
+    \item \textbf{Filtro Residual de Exclusión ($(n-r)!$):} Representa el "silencio" del sistema. Ignora matemáticamente a todos los elementos que no participan en la muestra activa, garantizando que el cálculo se mantenga dentro de los límites del subconjunto definido.
+\end{itemize}
+
+\subsection{Principio Multiplicativo en Sistemas Compuestos}
+Un error común en el análisis de riesgos es tratar eventos independientes como aditivos. Sin embargo, en un simulador de sorteos con bombos separados, nos enfrentamos a eventos \textbf{estocásticamente independientes}. La probabilidad total se rige por el principio multiplicativo o el \textbf{Producto Cartesiano} de los espacios muestrales:
+\[ |\Omega|_{Total} = |\Omega_{A}| \times |\Omega_{B}| \]
+Donde cada combinación del primer conjunto puede emparejarse con cada combinación del segundo, creando un crecimiento geométrico de la complejidad que dificulta cualquier intento de predicción lineal.
+\section{Mecánica Computacional y Gestión de Precisión Aritmética}
+
+\subsection{El Desafío de la Explosión Combinatoria}
+Desde una perspectiva de ingeniería de software, el cálculo de $C(59, 5)$ presenta un reto de desbordamiento de memoria (\textit{arithmetic overflow}). Mientras que un ser humano escribe la expresión con facilidad, una CPU intenta procesar el factorial de 59 ($59!$), el cual es un número de 81 dígitos decimales. Este valor excede por órdenes de magnitud la capacidad de los registros estándar de 64 bits ($2^{64}-1 \approx 1.84 \times 10^{19}$).
+
+Para solventar esto, el algoritmo implementado no realiza cálculos factoriales crudos. En su lugar, utiliza técnicas de \textbf{cancelación iterativa} de productos o la identidad de Pascal. Esta es la misma lógica que aplicaremos en el simulador web mediante JavaScript, asegurando que el usuario obtenga resultados exactos sin colapsar el motor de ejecución del navegador mediante el uso de \textit{BigInt} o algoritmos de simplificación de fracciones.
+
+\subsection{El Triángulo de Pascal como Estructura de Datos}
+La relación entre el coeficiente binomial y el Triángulo de Pascal permite optimizar la computación. En lugar de realizar multiplicaciones pesadas, el sistema puede entenderse como una red de adiciones simples. Esta estructura no solo facilita el cálculo, sino que explica visualmente cómo se distribuyen las probabilidades en un sistema cerrado, donde los eventos centrales son más frecuentes que los extremos.
+
+\subsection{Implementación Avanzada en Octave: Análisis de Probabilidad}
+A continuación, se presenta un script de Octave diseñado no solo para calcular el total de combinaciones, sino para analizar la probabilidad de éxito y la magnitud del espacio muestral en términos de potencias de diez.
+
+\begin{lstlisting}[caption=Algoritmo de Análisis Probabilístico y Combinatorio Profesional]
+% ==========================================================
+% ANALISIS DE ESPACIOS MUESTRALES COMPUESTOS - UMSA 2026
+% ==========================================================
+% Definicion de parametros para sorteos de alta complejidad
+n1 = 59; r1 = 5; % Bolos principales
+n2 = 35; r2 = 1; % Bolo especial (Powerball)
+
+% Calculo optimizado para evitar desbordamiento mediante nchoosek
+C1 = nchoosek(n1, r1);
+C2 = nchoosek(n2, r2);
+Total = C1 * C2;
+
+% Analisis de Probabilidad y Entropia
+P_exito = 1 / Total;
+Entropia_bits = log2(Total);
+
+% Salida de datos con formato cientifico y entero
+fprintf('--- Reporte de Ingenieria de Datos ---\n');
+fprintf('Posibilidades Grupo A: %.0f\n', C1);
+fprintf('Posibilidades Grupo B: %.0f\n', C2);
+fprintf('Total de Combinaciones: %.0f\n', Total);
+fprintf('Probabilidad de exito: %e\n', P_exito);
+fprintf('Informacion del sistema: %.2f bits\n', Entropia_bits);
+\end{lstlisting}
+
+\section{Aplicaciones Contemporáneas: El Escudo de la Criptografía}
+
+\subsection{La Dificultad Combinatoria como Barrera de Seguridad}
+La seguridad del mundo digital moderno no reside en "esconder" la información, sino en la \textbf{Dificultad Combinatoria}. Al igual que en nuestro simulador, donde multiplicar dos bombos genera millones de estados, los algoritmos de cifrado como AES-256 generan espacios muestrales de $2^{256}$ combinaciones. 
+
+Esta cifra es tan masiva que, incluso utilizando todas las supercomputadoras del planeta, el tiempo necesario para realizar un "ataque de fuerza bruta" superaría la edad estimada del universo. Así, la combinatoria que estudiamos es el escudo que protege las transacciones bancarias y la privacidad global, fundamentada en que el costo computacional de romper la combinación es prohibitivo.
+
+\section{Conclusión Holística del Proyecto}
+
+Tras el riguroso desarrollo físico, matemático y algorítmico de los casos planteados, se establecen las siguientes conclusiones:
+
+\begin{enumerate}
+    \item \textbf{Sinergia Interdisciplinaria:} Se ha demostrado que la física clásica (Ley de Newton) y la matemática discreta (Pascal/Fermat) convergen en la informática. La programación no es solo una herramienta, sino el laboratorio donde la teoría se vuelve realidad interactiva.
+    
+    \item \textbf{Gestión Crítica de Datos:} La implementación de estos modelos valida la necesidad de algoritmos robustos que gestionen la precisión numérica. La diferencia entre un cálculo manual y un simulador profesional radica en la capacidad de este último para manejar la complejidad sin errores de redondeo o desbordamiento.
+    
+    \item \textbf{Impacto Social y Tecnológico:} El diseño de simuladores web bajo estándares profesionales (HTML5/CSS3/JS) permite democratizar el conocimiento. Convertir ecuaciones abstractas en interfaces legibles garantiza que la ciencia sea accesible y útil para la toma de decisiones en la ingeniería y la vida cotidiana.
+\end{enumerate}
+
+\textit{Este informe constituye la base técnica final para el despliegue de la plataforma web, asegurando que cada función programada responda a un fundamento matemático sólido y verificado.}
+\end{document}
